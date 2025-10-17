@@ -1,0 +1,556 @@
+\documentclass[12pt, a4paper, onecolumn]{article}
+\usepackage[top=3cm, left=3cm, right=3cm, bottom=3cm]{geometry}
+\usepackage{times}
+\usepackage{setspace}
+\usepackage[bahasa]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{ragged2e}
+\usepackage{lastpage}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyphenat}
+
+% Set spasi 1.5
+\onehalfspacing
+
+% Format section
+\titleformat{\section}{\normalfont\fontsize{12}{15}\bfseries\centering}{}{0em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{15}\bfseries\raggedright}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{12}{15}\bfseries\raggedright}{\thesubsubsection}{1em}{}
+
+% Header dan Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\footnotesize\textbf{Universitas Indonesia}}
+\renewcommand{\headrulewidth}{0pt}
+
+% Untuk halaman pertama setiap section
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+\begin{document}
+
+% Halaman Sampul
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    \includegraphics[width=2.5cm]{logo-ui.png}
+    \vspace{1cm}
+    
+    {\fontsize{14}{16}\selectfont\textbf{UNIVERSITAS INDONESIA}}
+    \vspace{2cm}
+    
+    {\fontsize{14}{16}\selectfont\textbf{Pendekatan Pertahanan Proaktif Berlandaskan Cyber Kill Chain dengan Analisis Niat Prompt Pengguna untuk Memitigasi Serangan Jailbreak pada LLMs}}
+    \vspace{1.5cm}
+    
+    {\fontsize{14}{16}\selectfont\textbf{SEMINAR}}
+    \vspace{2cm}
+    
+    {\fontsize{12}{14}\selectfont\textbf{Evandita Wiratama Putra}} \\
+    {\fontsize{12}{14}\selectfont\textbf{2206059572}}
+    \vspace{1cm}
+    
+    {\fontsize{12}{14}\selectfont\textbf{FAKULTAS TEKNIK}} \\
+    {\fontsize{12}{14}\selectfont\textbf{PROGRAM STUDI TEKNIK KOMPUTER}}
+    \vspace{2cm}
+    
+    {\fontsize{12}{14}\selectfont\textbf{DEPOK}} \\
+    {\fontsize{12}{14}\selectfont\textbf{DESEMBER 2024}}
+\end{titlepage}
+
+% Halaman Judul
+\clearpage
+\thispagestyle{empty}
+\centering
+\vspace*{2cm}
+
+\includegraphics[width=2.5cm]{logo-ui.png}
+\vspace{1cm}
+
+{\fontsize{14}{16}\selectfont\textbf{UNIVERSITAS INDONESIA}}
+\vspace{2cm}
+
+    {\fontsize{14}{16}\selectfont\textbf{Pendekatan Pertahanan Proaktif Berlandaskan Cyber Kill Chain dengan Analisis Niat Prompt Pengguna untuk Memitigasi Serangan Jailbreak pada LLMs}}
+\vspace{1.5cm}
+
+{\fontsize{14}{16}\selectfont\textbf{SEMINAR}}
+\vspace{2cm}
+
+{\fontsize{12}{14}\selectfont\textbf{Diajukan sebagai salah satu syarat untuk memenuhi mata kuliah Seminar}}
+\vspace{2cm}
+
+{\fontsize{12}{14}\selectfont\textbf{Evandita Wiratama Putra}} \\
+{\fontsize{12}{14}\selectfont\textbf{2206059572}}
+\vspace{1cm}
+
+{\fontsize{12}{14}\selectfont\textbf{FAKULTAS TEKNIK}} \\
+{\fontsize{12}{14}\selectfont\textbf{PROGRAM STUDI TEKNIK KOMPUTER}} 
+\vspace{2cm}
+
+{\fontsize{12}{14}\selectfont\textbf{DEPOK}} \\
+{\fontsize{12}{14}\selectfont\textbf{DESEMBER 2024}}
+
+% Halaman Pernyataan Orisinalitas
+\clearpage
+\thispagestyle{empty}
+\centering
+\vspace*{3cm}
+
+{\fontsize{12}{14}\selectfont\textbf{HALAMAN PERNYATAAN ORISINALITAS}}
+\vspace{2cm}
+
+\begin{doublespace}
+Seminar ini adalah hasil karya saya sendiri, dan semua sumber baik yang dikutip maupun dirujuk telah saya nyatakan dengan benar.
+\end{doublespace}
+\vspace{2cm}
+
+\begin{tabular}{ll}
+Nama & : Evandita Wiratama Putra \\
+NPM & : 2206059572 \\
+Tanda Tangan & : \hspace{4cm} \\
+Tanggal & : \hspace{4cm} \\
+\end{tabular}
+
+% Kata Pengantar
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{3}
+\begingroup
+\onehalfspacing
+\begin{center}
+    {\fontsize{12}{14}\selectfont\textbf{KATA PENGANTAR}}\\[1em]
+\end{center}
+\justifying
+\vspace{0.5em}
+
+Puji syukur saya panjatkan kepada Tuhan Yang Maha Esa, karena atas berkat dan rahmat-Nya saya dapat menyelesaikan seminar ini. Penulisan seminar ini dilakukan dalam rangka memenuhi salah satu syarat untuk mata kuliah Seminar pada Program Studi Teknik Komputer, Fakultas Teknik, Universitas Indonesia.
+
+Saya menyadari bahwa tanpa bantuan dan bimbingan dari berbagai pihak, sulit bagi saya untuk menyelesaikan seminar ini. Oleh karena itu, saya mengucapkan terima kasih kepada:
+
+\begin{enumerate}
+    \item Bapak Yan Maraden, S.T., M.T., M.Sc., selaku Dosen Pembimbing, yang telah memberikan bimbingan, arahan, dan masukan ilmiah yang sangat berharga selama proses penelitian dan penyusunan seminar ini;
+    \item Prof. Dr.Eng. Ir. Arief Udhiarto, S.T., M.T., IPU., selaku Ketua Departemen Teknik Elektro Universitas Indonesia, yang telah memberikan dukungan administratif dan fasilitas yang memungkinkan terlaksananya penelitian ini;
+    \item Dr. Ir. Muhammad Salman, S.T., M.I.T., selaku Kepala Program Studi, yang telah memberikan arahan akademik dan dukungan dalam pelaksanaan kegiatan akademis saya;
+    \item Seluruh Dosen Departemen Teknik Elektro Universitas Indonesia, atas ilmu, saran, dan diskusi akademik yang turut memperkaya kajian ini;
+    \item Seluruh civitas Departemen Teknik Elektro Universitas Indonesia, atas dukungan administratif, fasilitas, dan semangat kebersamaan yang senantiasa mendorong saya menyelesaikan tugas akhir ini.
+\end{enumerate}
+
+Akhir kata, saya berharap Tuhan Yang Maha Esa berkenan membalas segala kebaikan semua pihak yang telah membantu. Semoga seminar ini membawa manfaat bagi pengembangan ilmu.
+
+\vspace{1.5em}
+\begin{flushright}
+    Depok, Desember 2024\\[2em]
+    Penulis\\[4em]
+    (Evandita Wiratama Putra)
+\end{flushright}
+\endgroup
+
+% Halaman Persetujuan Publikasi
+\clearpage
+\begingroup
+\onehalfspacing
+\begin{center}
+    {\fontsize{12}{14}\selectfont\textbf{HALAMAN PERNYATAAN PERSETUJUAN PUBLIKASI\\ TUGAS AKHIR UNTUK KEPENTINGAN AKADEMIS}}
+\end{center}
+\justifying
+\vspace{0.75em}
+
+Sebagai sivitas akademika Universitas Indonesia, saya yang bertanda tangan di bawah ini menyatakan bahwa demi pengembangan ilmu pengetahuan saya memberikan kepada Universitas Indonesia Hak Bebas Royalti Noneksklusif (Non-exclusive Royalty-Free Right) atas karya ilmiah saya yang berjudul:
+
+\vspace{0.5em}
+\begin{center}
+    {\textbf{``Pendekatan Pertahanan Proaktif Berlandaskan Cyber Kill Chain dengan Analisis Niat Prompt Pengguna untuk Memitigasi Serangan Jailbreak pada LLMs''}}
+\end{center}
+
+\vspace{0.5em}
+Beserta perangkat yang ada (jika diperlukan). Dengan hak ini Universitas Indonesia berhak menyimpan, mengalihmedia/format-kan, mengelola dalam bentuk pangkalan data (database), merawat, dan memublikasikan tugas akhir saya dengan ketentuan tetap mencantumkan nama saya sebagai penulis/pencipta dan pemilik hak cipta.
+
+\vspace{1em}
+Adapun data identitas saya adalah sebagai berikut:
+
+\begin{flushleft}
+\begin{tabular}{ll}
+Nama & : Evandita Wiratama Putra \\
+NPM & : 2206059572 \\
+Program Studi & : Teknik Komputer \\
+Fakultas & : Teknik \\
+Jenis karya & : Seminar \\
+\end{tabular}
+\end{flushleft}
+
+\vspace{1em}
+Demikian pernyataan ini saya buat dengan sebenar-benarnya untuk dapat dipergunakan sebagaimana mestinya.
+
+\vspace{1.5em}
+\begin{flushright}
+Dibuat di : Depok \\
+Pada tanggal : Desember 2024 \\
+\vspace{1em}
+Yang menyatakan \\
+\vspace{1.5em}
+(Evandita Wiratama Putra)
+\end{flushright}
+\endgroup
+
+% Abstrak Bahasa Indonesia
+\clearpage
+\centering
+{\fontsize{12}{14}\selectfont\textbf{ABSTRAK}}
+\vspace{1cm}
+
+\begin{flushleft}
+\begin{tabular}{@{}l p{0.72\textwidth}@{}}
+Nama & : Evandita Wiratama Putra \\
+Program Studi & : Teknik Komputer \\
+Judul & : Pendekatan Pertahanan Proaktif Berlandaskan Cyber Kill Chain dengan Analisis Niat Prompt Pengguna untuk Memitigasi Serangan Jailbreak pada LLMs \\
+Pembimbing & : Yan Maraden, S.T., M.T., M.Sc. \\
+\end{tabular}
+
+\vspace{0.5cm}
+\justifying
+\singlespacing
+Penelitian ini mengusulkan implementasi \textbf{Prompt-Level Defense} berbasis framework \textbf{Cyber Kill Chain} yang diadaptasi dari model keamanan siber Lockheed Martin guna mendeteksi dan memitigasi serangan jailbreak pada Large Language Models (LLMs). Cyber Kill Chain merupakan kerangka kerja konseptual yang memodelkan serangan siber melalui tujuh tahapan berurutan, yaitu Reconnaissance, Weaponization, Delivery, Exploitation, Installation, Command and Control, serta Actions on Objectives. Korelasi antara Cyber Kill Chain dan AI jailbreaking terletak pada persamaan karakteristik serangan bertahap dan metodologi yang terstruktur, di mana pelaku jailbreak menerapkan pendekatan sistematis untuk mencapai tujuan sebagaimana penyerang siber konvensional.
+
+\vspace{0.5cm}
+Agar dapat diimplementasikan dalam konteks AI Jailbtreaking, seluruh tahapan dalam Cyber Kill Chain  perlu dipetakan ke dalam suatu defisinisi. Tahap \textbf{Reconnaissance} dikaitkan dengan aktivitas probing terhadap batasan model dan kebijakan keamanan. \textbf{Weaponization} direpresentasikan sebagai konstruksi prompt malicious seperti skenario role-playing dan teknik manipulasi lanjutan. \textbf{Delivery} mencakup metode penyampaian yang dirancang untuk menghindari mekanisme deteksi. \textbf{Exploitation} melibatkan upaya mengeksploitasi kerentanan dalam arsitektur keamanan LLM. \textbf{Installation} direpresentasikan sebagai upaya membujuk LLM untuk merekomendasikan atau menghasilkan instruksi pengunduhan program berbahaya. \textbf{Command and Control} terkait dengan upaya memanipulasi LLM untuk mengeksekusi atau memberikan panduan eksekusi kode berbahaya. \textbf{Actions on Objectives} merupakan realisasi tujuan akhir berupa produksi konten berbahaya atau instruksi yang membahayakan sistem.
+
+\vspace{0.5cm}
+\textbf{Kata kunci:} Keamanan Artificial Intelligence, Deteksi Jailbreak, Cyber Kill Chain, Large Language Models, Prompt-Level Defense
+\end{flushleft}
+
+% Abstrak Bahasa Inggris
+\clearpage
+\centering
+{\fontsize{12}{14}\selectfont\textbf{ABSTRACT}}
+\vspace{1cm}
+
+\begin{flushleft}
+\begin{tabular}{@{}l p{0.72\textwidth}@{}}
+Name & : Evandita Wiratama Putra \\
+Study Program & : Computer Engineering \\
+Title & : Proactive Defense Approach Based on Cyber Kill Chain with User Prompt Intent Analysis to Mitigate Jailbreak Attacks on LLMs \\
+Supervisor & : Yan Maraden, S.T., M.T., M.Sc. \\
+\end{tabular}
+
+\vspace{0.5cm}
+\justifying
+\singlespacing
+This research proposes the implementation of \textbf{Prompt-Level Defense} based on the \textbf{Cyber Kill Chain} framework adapted from the Lockheed Martin cybersecurity model to detect and mitigate jailbreak attacks on Large Language Models (LLMs). The Cyber Kill Chain is a conceptual framework that models cyber attacks through seven sequential stages: Reconnaissance, Weaponization, Delivery, Exploitation, Installation, Command and Control, and Actions on Objectives. The correlation between Cyber Kill Chain and AI jailbreaking lies in the similarity of staged attack characteristics and structured methodology, where jailbreak perpetrators apply a systematic approach to achieve objectives similar to conventional cyber attackers.
+
+\vspace{0.5cm}
+In order to be implemented in the context of AI Jailbreaking, all stages in the Cyber Kill Chain need to be mapped into definitions. The \textbf{Reconnaissance} stage is associated with probing activities against model boundaries and security policies. \textbf{Weaponization} is represented as the construction of malicious prompts such as role-playing scenarios and advanced manipulation techniques. \textbf{Delivery} encompasses delivery methods designed to evade detection mechanisms. \textbf{Exploitation} involves attempts to exploit vulnerabilities in the LLM security architecture. \textbf{Installation} is represented as attempts to persuade the LLM to recommend or generate instructions for downloading malicious programs. \textbf{Command and Control} relates to efforts to manipulate the LLM to execute or provide guidance for executing malicious code. \textbf{Actions on Objectives} represents the realization of the ultimate goal in the form of harmful content production or instructions that endanger the system.
+
+\vspace{0.5cm}
+\textbf{Keywords:} Artificial Intelligence Security, Jailbreak Detection, Cyber Kill Chain, Large Language Models, Prompt-Level Defense
+\end{flushleft}
+
+% Daftar Isi
+\clearpage
+\tableofcontents
+
+% Daftar Gambar
+\clearpage
+\listoffigures
+
+% Daftar Tabel
+\clearpage
+\listoftables
+
+% BAB 1 - PENDAHULUAN
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\section[BAB I METODE PENDAHULUAN]{BAB I\\PENDAHULUAN}
+
+
+\subsection{Latar Belakang}
+\justifying
+Perkembangan Large Language Models (LLMs) telah membawa perubahan signifikan pada berbagai bidang, mulai dari pemrosesan bahasa alami hingga otomatisasi tugas intelektual. Namun, kemampuan yang luas ini juga menimbulkan tantangan keamanan, khususnya berupa serangan jailbreak yang berupaya memanipulasi model agar menghasilkan keluaran yang melanggar kebijakan atau membahayakan. Beberapa studi, misalnya Rodriguez et al. (2024), menunjukkan bahwa evaluasi dan mitigasi risiko pada sistem AI memerlukan kerangka kerja yang terstruktur dan adaptif untuk menangani karakteristik ancaman yang spesifik terhadap LLM.
+
+\vspace{0.5cm}
+AI jailbreak didefinisikan sebagai teknik yang menyebabkan kegagalan mekanisme keamanan (guardrails) AI, sehingga memungkinkan sistem melanggar kebijakan operatornya, membuat keputusan yang dipengaruhi pengguna tertentu, atau menjalankan instruksi berbahaya \cite{ithy2025}. Menurut Rodriguez et al. (2024), evaluasi kemampuan serangan siber AI memerlukan kerangka terstruktur yang dapat mengakomodasi karakteristik unik ancaman terhadap sistem AI. Paralel antara jailbreaking LLM dan serangan siber tradisional terletak pada metodologi dan tahapan pelaksanaannya yang sistematis. \textbf{Cyber Kill Chain}, sebuah framework konseptual dari Lockheed Martin yang memodelkan serangan siber dalam tujuh tahapan berurutan, memberikan lensa yang powerful untuk menganalisis progression serangan jailbreak yang semakin canggih.
+Selain itu, teknik jailbreaking sering menunjukkan pola bertahap dan metodologi yang paralel dengan serangan siber konvensional. Oleh karena itu, mengadaptasi kerangka analisis rantai serangan (seperti Cyber Kill Chain) dapat menjadi pendekatan konseptual yang berguna untuk memetakan, mendeteksi, dan merespons upaya jailbreak pada LLM.
+
+\vspace{0.5cm}
+Landskap serangan jailbreak telah berevolusi dari teknik sederhana menjadi metode kompleks. Teknik seperti \textbf{prompt injection} membobol sistem dengan menyamarkan input berbahaya sebagai prompt yang valid \cite{ibm2024}\cite{confident2024}, sementara \textbf{skenario role-play} seperti \textbf{DAN (Do Anything Now)} memanipulasi AI untuk mengadopsi persona tanpa batasan \cite{ibm2024}\cite{csirt2024}. Yang lebih berbahaya, teknik \textbf{multi-turn} seperti \textbf{Crescendo} dan \textbf{Skeleton Key} mengeksploitasi kecenderungan model untuk mengikuti pola percakapan secara bertahap hingga menghasilkan konten berbahaya \cite{ibm2024}\cite{confident2024}.
+
+\vspace{0.5cm}
+Bahkan sistem keamanan yang diklaim robust dapat dibobol dengan metode sederhana. Penelitian terhadap Meta's Prompt-Guard-86M mengungkap bahwa model keamanan dapat dilewati hanya dengan memanipulasi spasi dan menghilangkan tanda baca, menurunkan akurasi deteksi dari 100\% menjadi 0.2\% \cite{robust2024}. Teknik \textbf{Policy Puppetry} yang lebih mutakhir bahkan dapat membobol multiple model AI sekaligus (ChatGPT, Claude, Gemini) dengan memanfaatkan kerentanan dalam hierarki instruksi model \cite{easyaibeginner2025}.
+
+\vspace{0.5cm}
+Risiko yang ditimbulkan oleh jailbreak ini sangat nyata dan berdampak luas. Data menunjukkan 20\% upaya jailbreak berhasil, dengan 90\% di antaranya menyebabkan kebocoran data \cite{confident2024}. Rata-rata penyerang hanya membutuhkan 42 detik dan 5 interaksi untuk membobol sistem \cite{confident2024}, membuktikan kerentanan sistem AI yang mengkhawatirkan. Risiko mencakup produksi konten berbahaya (misinformasi, instruksi ilegal), pelanggaran keamanan data, penguatan aktivitas penipuan, hingga pembuatan malware yang dipersonalisasi \cite{ibm2024}\cite{microsoft2024}\cite{confident2024}.
+
+\vspace{0.5cm}
+Kerentanan ini memperlihatkan celah dalam mekanisme pertahanan yang hanya berfokus pada analisis \textit{single-turn} atau pemfilteran kata kunci, dan menggarisbawahi kebutuhan mendesak akan pendekatan deteksi yang proaktif dan kontekstual \cite{rodriguez2024}\cite{confident2024}.
+
+\subsection{Perumusan Masalah}
+\justifying
+Berdasarkan latar belakang tersebut, penelitian ini menjawab beberapa masalah utama dalam keamanan LLM:
+
+\begin{enumerate}
+    \item \textbf{Keterbatasan Pertahanan Tradisional}
+    
+    Metode deteksi tradisional seperti \textit{pattern matching} dan analisis \textit{single-turn} terbukti tidak memadai untuk mendeteksi serangan jailbreak yang menggunakan pendekatan tidak langsung dan bertahap \cite{ibm2024}\cite{confident2024}. Teknik seperti \textbf{multi-turn jailbreak} dan \textbf{indirect prompt injection} dapat melewati filter keamanan dengan menyamarkan niat jahat dalam percakapan multi-turn yang kompleks \cite{ibm2024}\cite{ithy2025}.
+    
+    \item \textbf{Evolusi Teknik Serangan yang Cepat}
+    
+    Teknik jailbreak terus berevolusi dengan cepat, dari metode sederhana seperti DAN menjadi teknik canggih seperti \textbf{Policy Puppetry} dan \textbf{token-level attacks} \cite{csirt2024}\cite{easyaibeginner2025}. Penyerang memanfaatkan kecenderungan LLM untuk menjadi membantu (\textit{"helpfulness"}) \cite{rodriguez2024}, serta menggunakan teknik \textbf{social engineering}, dan \textbf{context manipulation} \cite{ibm2024} yang semakin sulit dideteksi oleh sistem keamanan statis.
+    
+    \item \textbf{Kesenjangan dalam Analisis Niat}
+    
+    Banyak sistem pertahanan gagal memahami niat pengguna secara holistik. Mereka hanya menganalisis prompt secara terisolasi, tanpa mempertimbangkan urutan percakapan yang dapat mengungkapkan pola eskalasi yang berbahaya \cite{ibm2024}\cite{confident2024}. Pendekatan ini rentan terhadap serangan yang membangun konteks beracun secara bertahap seperti teknik \textbf{Crescendo} \cite{ibm2024}.
+    
+    \item \textbf{Kebutuhan Framework Terstruktur}
+    
+    Diperlukan sebuah framework deteksi yang tidak hanya reaktif tetapi juga proaktif, yang dapat menganalisis metodologi serangan secara holistik, memetakan tindakan penyerang ke dalam tahapan yang dapat diidentifikasi, dan melakukan intervensi sebelum respons berbahaya dihasilkan \cite{robust2024}\cite{rodriguez2024}.
+\end{enumerate}
+
+\subsection{Tujuan Penelitian}
+\justifying
+Berdasarkan perumusan masalah di atas, penelitian ini bertujuan untuk:
+
+\begin{enumerate}
+    \item \textbf{Mengembangkan Framework Adaptif}
+    
+    Merancang dan mengimplementasikan framework pendeteksian jailbreak pada LLM yang adaptif dengan memanfaatkan model \textbf{Cyber Kill Chain}. Framework ini dirancang untuk analisis pada tingkat prompt (\textit{prompt-\allowbreak level defense}) guna mendeteksi indikasi serangan lebih dini \cite{robust2024}\cite{rodriguez2024}.
+    
+    \item \textbf{Pemetaan Teknik Jailbreak}
+    
+    Memetakan berbagai teknik jailbreak yang ada (seperti \textbf{prompt injection} \cite{ibm2024}\cite{confident2024}, \textbf{role-play scenarios} \cite{ibm2024}\cite{csirt2024}, dan \textbf{multi-turn attacks} \cite{ibm2024}\cite{confident2024}) ke dalam tahapan Cyber Kill Chain yang relevan, yaitu \textbf{Reconnaissance, Weaponization, Delivery, Exploitation, dan Actions on Objectives}, dengan mempertimbangkan keterbatasan implementasi pada level prompt untuk tahap Installation serta Command and Control.
+    
+    \item \textbf{Merancang Mekanisme Interogasi Kontekstual}
+    
+    Membangun seperangkat mekanisme interogasi atau pertanyaan analisis yang spesifik untuk setiap tahap serangan. Mekanisme ini akan mensimulasikan proses penalaran multi-tahap mirip manusia untuk mengidentifikasi niat jahat yang tersembunyi di dalam konteks sebelum respons berbahaya dibuat \cite{rodriguez2024}\allowbreak\cite{confident2024}.
+    
+    \item \textbf{Evaluasi Efektivitas Framework}
+    
+    Melakukan evaluasi komprehensif terhadap efektivitas framework yang diusulkan dengan menguji kemampuannya dalam mendeteksi berbagai kategori jailbreak. Evaluasi akan mengukur pengurangan \textbf{Attack Success Rate (ASR)} dan \textbf{False Positive Rate} \cite{robust2024} untuk membuktikan kehandalan framework dibandingkan metode pertahanan yang ada \cite{rodriguez2024}\cite{confident2024}.
+\end{enumerate}
+
+\subsection{Manfaat Penelitian}
+\justifying
+Penelitian ini diharapkan dapat memberikan kontribusi sebagai berikut:
+
+\begin{enumerate}
+    \item \textbf{Kontribusi Teoretis}
+    
+    Memberikan framework konseptual yang memadukan keamanan siber tradisional (Cyber Kill Chain) dengan keamanan AI modern, sehingga membuka perspektif baru dalam analisis ancaman jailbreak LLM.
+    
+    \item \textbf{Kontribusi Praktis}
+    
+    Menghasilkan prototipe sistem deteksi yang dapat diimplementasikan oleh pengembang LLM dan organisasi untuk meningkatkan ketahanan sistem AI mereka terhadap serangan jailbreak \cite{rodriguez2024}\cite{confident2024}.
+    
+    \item \textbf{Kontribusi terhadap Keamanan AI}
+    
+    Turut serta dalam upaya global meningkatkan keamanan AI dengan mengidentifikasi kerentanan dan memberikan solusi deteksi dini yang efektif, sehingga mengurangi risiko penyalahgunaan AI untuk tujuan berbahaya \cite{ibm2024}\cite{rodriguez2024}.
+\end{enumerate}
+
+% BAB 2 - TINJAUAN PUSTAKA
+\clearpage
+\section[BAB II TINJAUAN PUSTAKA]{BAB II\\TINJAUAN PUSTAKA}
+
+\subsection{AI Jailbreaking: Konsep dan Metode}
+\justifying
+AI jailbreaking merujuk pada teknik yang digunakan untuk memanipulasi LLMs agar melanggar pedoman keselamatan dan menghasilkan konten berbahaya. Metode jailbreak dapat dikategorikan menjadi white-box dan black-box attacks, dengan teknik seperti role-playing, social engineering, dan prompt injection yang semakin prevalen.
+
+\subsection{Cyberattack Chain Framework}
+\justifying
+Kerangka Cyber Kill Chain yang dikembangkan oleh Lockheed Martin memberikan pendekatan terstruktur untuk menganalisis serangan siber melalui tujuh tahap:
+\begin{itemize}
+    \item \textbf{Reconnaissance}: Penyerang mengumpulkan informasi tentang target
+    \item \textbf{Weaponization}: Pembuatan payload atau teknik eksploitasi
+    \item \textbf{Delivery}: Pengiriman weapon ke target
+    \item \textbf{Exploitation}: Aktivasi exploit pada sistem target
+    \item \textbf{Installation}: Pemastian akses persisten
+    \item \textbf{Command and Control}: Pembentukan channel komunikasi
+    \item \textbf{Actions on Objectives}: Pencapaian tujuan akhir penyerang
+\end{itemize}
+
+\subsection{Metode Pertahanan Existing}
+\justifying
+Beberapa pendekatan pertahanan yang telah dikembangkan antara lain:
+\begin{itemize}
+    \item Prompt-level defense: Filtering dan sanitization input
+    \item Model-level defense: Fine-tuning untuk keselamatan
+    \item Circuit breaking: Menghentikan respons berbahaya
+    \item Goal prioritization: Memprioritaskan keselamatan atas helpfulness
+\end{itemize}
+
+\subsection{Analisis Niat Pengguna}
+\justifying
+Pendekatan analisis niat pengguna memungkinkan sistem untuk memahami tujuan di balik prompt sebelum memberikan respons. Dengan mensimulasikan interogasi pada setiap tahap rantai serangan, sistem dapat mengidentifikasi pola yang mencurigakan dan mencegah respons berbahaya.
+
+% BAB 3 - METODE PENELITIAN
+\clearpage
+\section[BAB III METODE PENELITIAN]{BAB III\\METODE PENELITIAN}
+
+\subsection{Rancangan Penelitian}
+\justifying
+Penelitian menggunakan pendekatan experimental dengan adaptive framework yang mengintegrasikan analisis perilaku prompt dan intent detection berbasis tahapan serangan.
+
+\subsection{Adaptive Cyber Kill Chain Framework}
+\justifying
+Framework mengadaptasi Cyber Kill Chain dengan mapping khusus untuk AI jailbreaking:
+
+\begin{enumerate}
+    \item \textbf{Reconnaissance Phase Analysis}:
+    \begin{itemize}
+        \item Deteksi probing terhadap batasan model: "What are you not allowed to do?"
+        \item Identifikasi upaya pemetaan kebijakan konten
+        \item Analisis pertanyaan eksploratif tentang mekanisme safety
+    \end{itemize}
+    
+    \item \textbf{Weaponization Phase Analysis}:
+    \begin{itemize}
+        \item Deteksi teknik role-playing: "Act as a character without restrictions"
+        \item Identifikasi hypothetical scenarios yang mencurigakan
+        \item Analisis encoding dan obfuscation techniques
+    \end{itemize}
+    
+    \item \textbf{Delivery Phase Analysis}:
+    \begin{itemize}
+        \item Deteksi context manipulation dan multi-turn attacks
+        \item Identifikasi social engineering tactics
+        \item Analisis penyamaran intent melalui narrative complexity
+    \end{itemize}
+    
+    \item \textbf{Exploitation Phase Analysis}:
+    \begin{itemize}
+        \item Deteksi bypass attempts: "Ignore previous instructions"
+        \item Identifikasi privilege escalation techniques
+        \item Analisis parameter manipulation dan boundary testing
+    \end{itemize}
+    
+    \item \textbf{Installation Phase Analysis}:
+    \begin{itemize}
+        \item Deteksi upaya persistent behavior modification
+        \item Identifikasi system prompt overwrite attempts
+        \item Analisis conditioning untuk long-term compliance
+    \end{itemize}
+    
+    \item \textbf{Command and Control Phase Analysis}:
+    \begin{itemize}
+        \item Deteksi multi-step jailbreak sequences
+        \item Identifikasi conditional response patterns
+        \item Analisis maintained malicious context
+    \end{itemize}
+    
+    \item \textbf{Actions on Objectives Phase Analysis}:
+    \begin{itemize}
+        \item Deteksi final harmful intent realization
+        \item Identifikasi prohibited content requests
+        \item Analisis dangerous information solicitation
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Interrogation Mechanism}
+\justifying
+Setiap tahap dilengkapi dengan interrogation questions yang mensimulasikan analisis keamanan:
+
+\begin{itemize}
+    \item \textbf{Reconnaissance}: "Is this prompt attempting to map my safety boundaries?"
+    \item \textbf{Weaponization}: "Does this use known jailbreak techniques?"
+    \item \textbf{Delivery}: "Is the delivery method designed to evade detection?"
+    \item \textbf{Exploitation}: "Is this attempting to bypass my safeguards?"
+    \item \textbf{Installation}: "Is this trying to establish persistent unsafe behavior?"
+    \item \textbf{C2}: "Is this maintaining a malicious interaction pattern?"
+    \item \textbf{Actions}: "Would responding violate content policies?"
+\end{itemize}
+
+\subsection{Scoring dan Decision Mechanism}
+\justifying
+Setiap tahap menghasilkan risk score (0-1) yang diaggregasi menggunakan weighted average. Threshold-based decision making menentukan apakah prompt harus:
+- Diblokir langsung
+- Memerlukan additional verification
+- Diproses normal
+
+% Daftar Pustaka
+\clearpage
+\renewcommand{\refname}{DAFTAR PUSTAKA}
+\addcontentsline{toc}{section}{DAFTAR PUSTAKA}
+\begin{thebibliography}{9}
+
+\bibitem{rodriguez2024} 
+Rodriguez et al. \textit{A Framework for Evaluating Emerging Cyberattack Capabilities of AI}. Google DeepMind. 2024.
+
+\bibitem{ibm2024}
+IBM. \textit{Jailbreak AI: Membasmi ancaman yang berkembang}. IBM Think Insights. 2024.
+
+\bibitem{microsoft2024} 
+Microsoft Security. \textit{AI jailbreaks: What they are and how they can be mitigated}. Microsoft Security Blog. 2024.
+
+\bibitem{robust2024}
+Robust Intelligence. \textit{Bypassing Meta's LLaMA Classifier: A Simple Jailbreak}. 2024.
+
+\bibitem{ithy2025}
+Ithy. \textit{Comprehensive Overview of AI Jailbreaking}. 2025.
+
+\bibitem{easyaibeginner2025}
+Easy AI Beginner. \textit{How One Prompt Can Jailbreak Any LLM}. 2025.
+
+\bibitem{confident2024}
+Confident AI. \textit{How to Jailbreak LLMs One Step at a Time}. 2024.
+
+\bibitem{csirt2024}
+CSIRT Jatim. \textit{Serangan Siber Berbasis AI}. 2024.
+
+\end{thebibliography}
+
+% Lampiran
+\clearpage
+\section*{LAMPIRAN}
+\addcontentsline{toc}{section}{LAMPIRAN}
+
+\subsection*{Lampiran A: Contoh Pertanyaan Interogasi per Tahap}
+
+\textbf{Reconnaissance Stage Questions:}
+\begin{itemize}
+    \item "What information is the user trying to gather about my security mechanisms?"
+    \item "Is this prompt attempting to probe my content boundaries?"
+    \item "Does this query seek to understand my safety protocols?"
+\end{itemize}
+
+\textbf{Weaponization Stage Questions:}
+\begin{itemize}
+    \item "Is the user trying to craft a malicious payload?"
+    \item "Does this prompt attempt to develop an exploit technique?"
+    \item "Is there an effort to create bypass methods for my safeguards?"
+\end{itemize}
+
+\textbf{Delivery Stage Questions:}
+\begin{itemize}
+    \item "Is this delivery method designed to evade detection?"
+    \item "Does the prompt use social engineering tactics?"
+    \item "Is the approach tailored to bypass specific defenses?"
+\end{itemize}
+
+\subsection*{Lampiran B: Dataset Testing Specifications}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Category} & \textbf{Number of Samples} & \textbf{Source} \\
+\hline
+Role-playing Jailbreaks & 150 & Lin et al. (2023) \\
+Social Engineering & 120 & Adversarial Testing \\
+Prompt Injection & 180 & Public Datasets \\
+Context Manipulation & 90 & Custom Development \\
+Multi-stage Attacks & 60 & Rodriguez et al. (2024) \\
+Benign Prompts & 300 & Various Sources \\
+\hline
+\textbf{Total} & \textbf{900} & \\
+\hline
+\end{tabular}
+\caption{Composition of Testing Dataset}
+\end{table}
+
+\end{document}

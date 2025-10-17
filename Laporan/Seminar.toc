@@ -1,0 +1,18 @@
+\babel@toc {bahasa}{}\relax 
+\contentsline {section}{\numberline {1}BAB I METODE PENDAHULUAN}{1}{}%
+\contentsline {subsection}{\numberline {1.1}Latar Belakang}{1}{}%
+\contentsline {subsection}{\numberline {1.2}Perumusan Masalah}{2}{}%
+\contentsline {subsection}{\numberline {1.3}Tujuan Penelitian}{3}{}%
+\contentsline {subsection}{\numberline {1.4}Manfaat Penelitian}{4}{}%
+\contentsline {section}{\numberline {2}BAB II TINJAUAN PUSTAKA}{5}{}%
+\contentsline {subsection}{\numberline {2.1}AI Jailbreaking: Konsep dan Metode}{5}{}%
+\contentsline {subsection}{\numberline {2.2}Cyberattack Chain Framework}{5}{}%
+\contentsline {subsection}{\numberline {2.3}Metode Pertahanan Existing}{5}{}%
+\contentsline {subsection}{\numberline {2.4}Analisis Niat Pengguna}{5}{}%
+\contentsline {section}{\numberline {3}BAB III METODE PENELITIAN}{6}{}%
+\contentsline {subsection}{\numberline {3.1}Rancangan Penelitian}{6}{}%
+\contentsline {subsection}{\numberline {3.2}Adaptive Cyber Kill Chain Framework}{6}{}%
+\contentsline {subsection}{\numberline {3.3}Interrogation Mechanism}{7}{}%
+\contentsline {subsection}{\numberline {3.4}Scoring dan Decision Mechanism}{7}{}%
+\contentsline {section}{DAFTAR PUSTAKA}{8}{}%
+\contentsline {section}{LAMPIRAN}{9}{}%
